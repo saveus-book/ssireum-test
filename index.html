@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 씨름력 측정 테스트</title>
+<style>
+body{margin:0;background:#fdfcfa;color:#4a3430;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:20px;margin:32px 0 12px}
+.sub{color:#8a766f;margin:0 0 16px}.q{margin:22px 0}.q p{margin:0 0 8px;color:#6b5650}
+.opts{display:flex;gap:8px}.opts button{width:44px;height:44px;border:1px solid #e0d6d1;background:#fff;border-radius:8px;font-size:16px;cursor:pointer;color:#4a3430}
+.opts button.on{background:#4a3430;color:#fff;border-color:#4a3430}
+.go{margin-top:20px;padding:12px 22px;border:0;border-radius:8px;background:#4a3430;color:#fff;font-size:16px;cursor:pointer}
+.go:disabled{background:#cfc4bf;cursor:default}.sec{background:#fff;border:1px solid #e0d6d1;color:#4a3430}
+.key{border-left:3px solid #d9cdc7;padding:4px 14px;font-weight:600;margin:0}
+.note{border-left:3px solid #d9cdc7;padding:4px 14px;background:#f7f2ef;margin:24px 0}
+.end{margin-top:32px;color:#8a766f}
+blockquote{margin:0 0 18px;padding:0 0 0 14px;border-left:3px solid #d9cdc7}blockquote cite{display:block;color:#8a766f;font-style:normal;font-size:14px;margin-top:4px}
+.hide{display:none}
+</style></head><body><main>
+<section id="quiz">
+<h1>내 씨름력 측정 테스트</h1><p class="sub">2~3분, 10문항</p>
+<p>정답은 없습니다. 최근 한 달의 나를 떠올리며 1점(전혀 아니다)부터 5점(매우 그렇다) 중 가장 가까운 숫자를 고르세요.</p>
+<div id="qs"></div>
+<p id="cnt" class="sub">0 / 10 문항 응답</p>
+<button class="go" id="go" disabled>남은 문항 10개</button>
+<p class="end">재미로 보는 테스트이며 진단이 아닙니다.</p>
+</section>
+<section id="res" class="hide">
+<h1 id="rt"></h1><p class="sub" id="rs"></p><p id="rl"></p>
+<h2>다음 한 걸음</h2><p class="key" id="rn"></p>
+<div class="note"><strong>안내</strong><br>재미로 보는 테스트이며 진단이 아닙니다.</div>
+<button class="go sec" id="again">다시 해보기</button>
+<h2>『씨름하는 인간』 추천사</h2>
+<blockquote>“씨름은 밀어내는 경기가 아니라 붙잡는 경기이다.”<cite>이호선 교수 (〈이혼숙려캠프〉 상담전문가)</cite></blockquote>
+<blockquote>“건강한 삶의 회복은 언제나 자기 자신으로부터 시작된다.”<cite>조한경 원장 (〈환자혁명〉 저자)</cite></blockquote>
+<blockquote>“아직 자신이 무엇과 씨름해야 하는지 모르는 사람에게 이 책을 먼저 건네고 싶다.”<cite>이준서 외과의사 (〈나는 알코올중독 의사였습니다〉 저자)</cite></blockquote>
+<p class="end">내 씨름력을 더 자세히 알아보려면 『씨름하는 인간』을 읽어 보세요.</p>
+</section>
+</main>
+<script>
+var Q=["요즘 내가 하는 힘든 일에는 \"왜 하는가\"를 한 문장으로 말할 이유가 있다.","하루를 시작할 때 오늘 가장 중요한 한 가지가 무엇인지 알고 있다.","조금 어렵고 불편한 일도 피하기보다 일단 시작해 본다.","마음이 불편한 순간에 폰이나 영상으로 도망가지 않고 잠시 견딜 수 있다.","힘든 상황에서도 \"내가 선택한 것\"과 \"어쩔 수 없이 끌려가는 것\"을 구분할 수 있다.","상황은 바꿀 수 없어도 내 태도는 고를 수 있다고 느낀다.","아침에 눈뜨고 30분 동안 폰 없이 보낼 수 있다. (스마트폰)","해야 할 일 앞에서 첫 줄만이라도 바로 쓰는 편이다. (일·미루기)","삐끗하고 돌아선 한마디가 있어도 감정을 정리하고 필요한 대화를 시작할 수 있다. (관계·감정)","AI가 답을 줘도 내 생각을 먼저 해 보고 비교한다. (AI 시대)"];
+var B=[[10,20,"씨름 입문","아직 씨름판 가장자리에 서 있습니다. 약한 것이 아니라 방향이 흐려진 상태입니다.","오늘 밤 폰 충전기를 침실 밖으로 옮겨 보세요."],[21,30,"씨름 초급","시작은 하지만 흐름이 자주 끊깁니다. 저항 앞에서 환경의 도움이 필요한 단계입니다.","해야 할 일 앞에서 타이머 5분을 걸어 보세요."],[31,40,"씨름 중수","방향과 저항 모두 어느 정도 잡혀 있습니다. 무너지는 자리가 몇 곳 남아 있습니다.","가장 낮게 고른 문항 하나만 골라 이번 주에 한 번 실천해 보세요."],[41,50,"씨름 고수","방향이 있고 저항을 감수하며 스스로 선택하고 있습니다.","내 방식을 한 줄로 적어 가까운 한 사람에게 나눠 보세요."]];
+var A=new Array(10).fill(0),$=function(i){return document.getElementById(i)};
+function draw(){var h="";Q.forEach(function(t,i){h+='<div class="q"><p>'+(i+1)+'. '+t.replace(/"/g,"&quot;")+'</p><div class="opts">';for(var v=1;v<=5;v++)h+='<button type="button" data-i="'+i+'" data-v="'+v+'" class="'+(A[i]==v?"on":"")+'">'+v+'</button>';h+='</div></div>'});$("qs").innerHTML=h;var n=A.filter(Boolean).length;$("cnt").textContent=n+" / 10 문항 응답";$("go").disabled=n<10;$("go").textContent=n<10?"남은 문항 "+(10-n)+"개":"결과 보기"}
+$("qs").onclick=function(e){var b=e.target;if(b.dataset&&b.dataset.i){A[+b.dataset.i]=+b.dataset.v;draw()}};
+$("go").onclick=function(){var s=A.reduce(function(a,b){return a+b},0),b=B.filter(function(x){return s>=x[0]&&s<=x[1]})[0];$("rt").textContent="당신의 씨름력: "+b[2];$("rs").textContent="총점 "+s+"점 / 50점";$("rl").textContent=b[3];$("rn").textContent=b[4];$("quiz").className="hide";$("res").className="";window.scrollTo(0,0)};
+$("again").onclick=function(){A=new Array(10).fill(0);draw();$("res").className="hide";$("quiz").className="";window.scrollTo(0,0)};
+draw();
+</script></body></html>
