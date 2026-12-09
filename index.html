@@ -15,7 +15,8 @@ h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:20px;margin:32px 0
 .end{margin-top:32px;color:#8a766f}
 blockquote{margin:0 0 18px;padding:0 0 0 14px;border-left:3px solid #d9cdc7}blockquote cite{display:block;color:#8a766f;font-style:normal;font-size:14px;margin-top:4px}
 .hide{display:none}
-</style></head><body><main>
+</style><script data-goatcounter="https://saveus-ssireum.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><main>
 <section id="quiz">
 <h1>내 씨름력 측정 테스트</h1><p class="sub">2~3분, 10문항</p>
 <p>정답은 없습니다. 최근 한 달의 나를 떠올리며 1점(전혀 아니다)부터 5점(매우 그렇다) 중 가장 가까운 숫자를 고르세요.</p>
@@ -43,7 +44,7 @@ var B=[[10,20,"씨름 입문","아직 씨름판 가장자리에 서 있습니다
 var A=new Array(10).fill(0),$=function(i){return document.getElementById(i)};
 function draw(){var h="";Q.forEach(function(t,i){h+='<div class="q"><p>'+(i+1)+'. '+t.replace(/"/g,"&quot;")+'</p><div class="opts">';for(var v=1;v<=5;v++)h+='<button type="button" data-i="'+i+'" data-v="'+v+'" class="'+(A[i]==v?"on":"")+'">'+v+'</button>';h+='</div></div>'});$("qs").innerHTML=h;var n=A.filter(Boolean).length;$("cnt").textContent=n+" / 10 문항 응답";$("go").disabled=n<10;$("go").textContent=n<10?"남은 문항 "+(10-n)+"개":"결과 보기"}
 $("qs").onclick=function(e){var b=e.target;if(b.dataset&&b.dataset.i){A[+b.dataset.i]=+b.dataset.v;draw()}};
-$("go").onclick=function(){var s=A.reduce(function(a,b){return a+b},0),b=B.filter(function(x){return s>=x[0]&&s<=x[1]})[0];$("rt").textContent="당신의 씨름력: "+b[2];$("rs").textContent="총점 "+s+"점 / 50점";$("rl").textContent=b[3];$("rn").textContent=b[4];$("quiz").className="hide";$("res").className="";window.scrollTo(0,0)};
+$("go").onclick=function(){try{window.goatcounter&&window.goatcounter.count({path:"test-complete",title:"테스트 완료",event:true})}catch(e){}var s=A.reduce(function(a,b){return a+b},0),b=B.filter(function(x){return s>=x[0]&&s<=x[1]})[0];$("rt").textContent="당신의 씨름력: "+b[2];$("rs").textContent="총점 "+s+"점 / 50점";$("rl").textContent=b[3];$("rn").textContent=b[4];$("quiz").className="hide";$("res").className="";window.scrollTo(0,0)};
 $("again").onclick=function(){A=new Array(10).fill(0);draw();$("res").className="hide";$("quiz").className="";window.scrollTo(0,0)};
 draw();
 </script></body></html>
