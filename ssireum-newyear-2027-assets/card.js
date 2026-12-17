@@ -1,6 +1,6 @@
 function mount(root             ) {
   const el =                                      (id        ) => root.querySelector   (`#${id}`) ;
-  const title = el('hero-title'), note = el('heading-note'), copy = el('copy'), signature = el('signature');
+  const title = el('hero-title'), note = el('heading-note'), copy = el('copy');
   const heading = el('film-heading'), status = el('status'), filmNote = el('film-note');
   const count = el('step-count'), timeline = el                     ('timeline');
   const controls = el('playback'), pause = el                   ('pause'), skip = el                   ('skip');
@@ -34,10 +34,7 @@ function mount(root             ) {
   let senderName = nameFromLink();
   function greet() {
     const sender = senderName || '박중환';
-    senderLabel.textContent = sender;
-    signature.textContent = stage === last ? `${sender} 드림` : '';
-    signature.hidden = !signature.textContent;
-    status.hidden = signature.hidden && copy.hidden;
+    senderLabel.textContent = `From. ${sender}`;
   }
   function reportShare(message        ) {
     shareResult.textContent = message;
@@ -50,14 +47,14 @@ function mount(root             ) {
     nameInput.value = next;
     greet();
     if (!allowShare) {
-      reportShare(`${next} 드림으로 바뀌었어요. 지금은 비공개 검수본이라 공유할 수 없어요.`);
+      reportShare(`${next} 이름을 카드에 반영했어요. 지금은 비공개 검수본이라 공유할 수 없어요.`);
       return;
     }
     const url = new URL(location.pathname, location.origin);
     url.hash = new URLSearchParams({n:next}).toString();
     shareURL.value = url.href;
     shareOutput.hidden = false;
-    reportShare(`${next} 드림으로 바뀌었어요.`);
+    reportShare(`${next} 이름을 카드에 반영했어요.`);
   }
   maker.addEventListener('click', makeCard, listen);
   nameInput.addEventListener('keydown', event => {
@@ -93,6 +90,7 @@ function mount(root             ) {
       title.textContent = text;
       copy.textContent = caption;
       copy.hidden = !caption;
+      status.hidden = copy.hidden;
       count.textContent = `${String(stage + 1).padStart(2, '0')} / 05`;
       greet();
       if (changed && !motion.matches && !skipping) {
