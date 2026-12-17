@@ -50,7 +50,7 @@
       .witch-bgm-button .witch-bgm-waves, .witch-bgm-button[data-playing="true"] .witch-bgm-cross { display:none; }
       .witch-bgm-button[data-playing="true"] .witch-bgm-waves { display:initial; }
       /* Hide the optional still-greeting control and both card footers. */
-      .witch-stage[data-phase="ready"] .witch-ctrl .witch-quiet { display:none!important; }
+      .witch-demo:has(.witch-theatre[data-phase="ready"]) .witch-ctrl .witch-quiet { display:none!important; }
       .file-closing, .witch-end { display:none!important; }
     `;
     document.head.append(css);
