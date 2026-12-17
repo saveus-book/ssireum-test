@@ -125,7 +125,7 @@
       if (phase === 'done') {
         const letterSignature = root.querySelector('.witch-letter .witch-signato')?.textContent || '';
         const person = letterSignature.match(/^사랑을 담아, (.+)$/u)?.[1];
-        line = `${person || '땅콩마녀'} 드림`;
+        line = `${person || 'OO마녀'} 드림`;
       } else if (phase === 'playing' || phase === 'paused') {
         // Use the actual scene clock so the words pause and replay with the scene.
         const progress = Number(progressBar?.style.transform.match(/^scaleX\(([\d.]+)\)$/)?.[1] ?? 0);
