@@ -8,6 +8,8 @@
 <meta name="description" content="세이버스 『씨름하는 인간』 미리보기와 종이책 구매 안내">
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f4efec;color:#251f21;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif} main{background:#fff;max-width:600px;margin:auto;min-height:100vh;padding:34px 24px 28px} header{margin-bottom:30px}.brand{font-size:14px;font-weight:700;color:#405b53} h1{font-size:32px;line-height:1.26;letter-spacing:-.045em;margin:6px 0 5px} p{color:#585254;margin:0} .meta{font-size:14px;margin-top:9px} section+section{margin-top:23px} h2{font-size:17px;margin:0 0 7px} .link{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 14px;margin:8px 0;border:1px solid #eae9ea;border-radius:7px;color:#284d45;text-decoration:none;font-weight:700} .preview{background:#edf4f1} .link:focus-visible{outline:2px solid #315f50;outline-offset:3px} footer{font-size:13px;color:#585254;border-top:1px solid #eae9ea;padding-top:13px;margin-top:26px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(min-width:600px){main{padding:44px 36px}}
+
+#measurement{margin-top:18px;padding:13px 14px;border:1px solid #eae9ea;border-radius:7px;color:#585254;font-size:13px}#measurement p{margin:0 0 8px}#measurement button{border:1px solid #eae9ea;background:#fff;border-radius:5px;padding:4px 9px;min-height:44px;color:#284d45;font:inherit;font-weight:700;margin:0 5px 0 0;cursor:pointer}#measurement button:focus-visible,#measurement a:focus-visible{outline:2px solid #315f50;outline-offset:2px}#measurement a{color:#284d45;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -16,6 +18,88 @@
 <section aria-labelledby="preview-heading"><h2 id="preview-heading">책 미리보기</h2><a class="link preview" id="preview_kyobo" href="https://product.kyobobook.co.kr/book/preview/S000222070437" target="_blank" rel="noopener noreferrer">교보문고 미리보기<span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></section>
 <section aria-labelledby="retail-heading"><h2 id="retail-heading">종이책 구매</h2><a class="link " id="retailer_kyobo" href="https://product.kyobobook.co.kr/detail/S000222070437" target="_blank" rel="noopener noreferrer">교보문고<span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a><a class="link " id="retailer_yes24" href="https://www.yes24.com/product/goods/202429296" target="_blank" rel="noopener noreferrer">예스24<span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a><a class="link " id="retailer_aladin" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=407914075" target="_blank" rel="noopener noreferrer">알라딘<span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></section>
 <footer>종이책 ISBN 9791124787021</footer>
+<aside id="measurement" aria-label="방문 통계 선택" hidden>
+<p id="measurement-text">원하시면 Google Analytics로 이 페이지 방문과 서점 링크 클릭을 집계합니다. 허용하지 않아도 링크를 이용할 수 있습니다. <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p>
+<button id="measure-yes" type="button">통계 허용</button><button id="measure-no" type="button">허용 안 함</button><button id="measure-stop" type="button" hidden>통계 끄기</button>
+</aside>
 </main>
+<script>
+(() => {
+  'use strict';
+  const measurementId = 'G-LQRWJK5T47';
+  const tags = new URLSearchParams(location.search);
+  const campaign = tags.get('utm_campaign');
+  const medium = tags.get('utm_medium');
+  const source = tags.get('utm_source');
+  const variant = tags.get('utm_content');
+  const route = {a_d04:'naver_blog', b_d07:'naver_blog', profile:'youtube'};
+  const valid = campaign==='ssireum_p0_14d' && medium==='organic' && Object.hasOwn(route,variant) && route[variant]===source;
+  const qa = campaign==='ssireum_p0_qa' && medium==='test' && source==='qa' && variant==='qa';
+  if (!valid && !qa) return;
+  const cleaned = new URL(location.pathname,location.origin);
+  cleaned.search = new URLSearchParams({utm_source:source,utm_medium:medium,utm_campaign:campaign,utm_content:variant});
+  const prefKey = 'saveus-ssireum-measurement-v1';
+  const getPref = () => { try { return sessionStorage.getItem(prefKey); } catch (_) { return null; } };
+  const setPref = value => { try { sessionStorage.setItem(prefKey,value); } catch (_) {} };
+  const panel=document.getElementById('measurement');
+  const yes=document.getElementById('measure-yes');
+  const no=document.getElementById('measure-no');
+  const stop=document.getElementById('measure-stop');
+  const notice=document.getElementById('measurement-text');
+  const msg='이 탭에서 방문과 링크 클릭 통계를 허용했습니다.';
+  let tracking=false;
+  let tagStarted=false;
+  let pageRecorded=false;
+  let consentedThisTab = false;
+  const consent = {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  const send = (action, params={}) => {
+    if (!tracking) return;
+    gtag('event',action,{...params,page_location:cleaned.href,page_referrer:'',page_title:document.title,send_to:measurementId,...(qa?{debug_mode:true}:{})});
+  };
+  function renderChoice() {
+    yes.hidden=consentedThisTab;
+    no.hidden=consentedThisTab;
+    stop.hidden=!consentedThisTab;
+    if (consentedThisTab && notice.firstChild) notice.firstChild.textContent = msg+' ';
+  }
+  function start() {
+    setPref('yes');
+    consentedThisTab=true;
+    tracking=true;
+    window['ga-disable-'+measurementId]=false;
+    if (!tagStarted) {
+      tagStarted=true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){window.dataLayer.push(arguments);};
+      gtag('consent','default',{...consent,analytics_storage:'denied'});
+      gtag('consent','update',consent);
+      gtag('js',new Date());
+      gtag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleaned.href,page_referrer:'',cookie_path:'/ssireum-test/purchase/',...(qa?{debug_mode:true}:{})});
+      const tag=document.createElement('script');
+      tag.async=true;
+      tag.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;
+      document.head.appendChild(tag);
+    }
+    if (!pageRecorded) {pageRecorded=true;send('page_view');}
+    renderChoice();
+  }
+  function decline() {
+    if (tagStarted) {
+      tracking=false;
+      window['ga-disable-'+measurementId]=true;
+      gtag('consent','update',{...consent,analytics_storage:'denied'});
+    }
+    setPref('no');
+    panel.hidden=true;
+  }
+  yes.addEventListener('click',start);
+  no.addEventListener('click',decline);
+  stop.addEventListener('click',decline);
+  for (const id of ['preview_kyobo','retailer_kyobo','retailer_yes24','retailer_aladin']) {
+    document.getElementById(id).addEventListener('click',() => send(id==='preview_kyobo'?'preview_open':id));
+  }
+  if(getPref()!=='no') {panel.hidden=false;if(getPref()==='yes') start();}
+})();
+</script>
 </body>
 </html>
