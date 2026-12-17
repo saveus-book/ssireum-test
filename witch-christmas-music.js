@@ -31,7 +31,7 @@
       }
       .witch-scene-caption[data-signature="true"] { inset:60px 14px auto; }
       .witch-scene-caption[data-signature="true"] span {
-        color:#ffe1a3; font:400 clamp(16px, 5cqw, 22px)/1.27 BagelSign,WitchPaper,sans-serif;
+        color:#ffe1a3; font:750 clamp(16px, 5cqw, 22px)/1.27 WitchPaperDisplay, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       }
       .witch-bgm-row { display:flex; justify-content:flex-end; margin:0 0 6px; }
       .witch-theatre > .witch-bgm-button { position:absolute; z-index:2; right:9px; top:8px; }
